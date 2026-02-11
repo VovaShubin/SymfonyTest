@@ -1,0 +1,105 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Две формы{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('css/forms-page.css') }}">
+{% endblock %}
+
+{% block javascripts %}
+    <script src="{{ asset('js/forms-page.js') }}" defer></script>
+{% endblock %}
+
+{% block body %}
+    <div class="page">
+        <h1>Регистрация и обратная связь</h1>
+
+        <div class="columns">
+            <section class="card">
+                <h2>Регистрация</h2>
+
+                <form id="register-form" method="post" action="{{ path('api_register') }}" novalidate>
+                    <input type="hidden" name="_token" value="{{ csrf_token('register') }}">
+
+                    <div class="field">
+                        <label for="reg_name">Имя</label>
+                        <input id="reg_name" name="name" type="text" autocomplete="name">
+                        <div class="field-error" data-error-for="name"></div>
+                    </div>
+
+                    <div class="field">
+                        <label for="reg_email">Email</label>
+                        <input id="reg_email" name="email" type="email" autocomplete="email">
+                        <div class="field-error" data-error-for="email"></div>
+                    </div>
+
+                    <div class="field">
+                        <label for="reg_phone">Телефон</label>
+                        <input id="reg_phone" name="phone" type="tel" autocomplete="tel">
+                        <div class="field-error" data-error-for="phone"></div>
+                    </div>
+
+                    <div class="field">
+                        <label for="reg_password">Пароль</label>
+                        <input id="reg_password" name="password" type="password" autocomplete="new-password">
+                        <div class="field-error" data-error-for="password"></div>
+                    </div>
+
+                    <div class="field">
+                        <label for="reg_password_repeat">Повтор пароля</label>
+                        <input id="reg_password_repeat" name="passwordRepeat" type="password" autocomplete="new-password">
+                        <div class="field-error" data-error-for="passwordRepeat"></div>
+                    </div>
+
+                    <button type="submit">Зарегистрироваться</button>
+                    <div class="form-error" data-form-error-for="register"></div>
+                </form>
+
+                <h3 class="list-title">Зарегистрированные (последние)</h3>
+                <ul id="registered-list" class="list">
+                    {% for u in users %}
+                        <li><strong>{{ u.name }}</strong> — {{ u.email }} — {{ u.phone }}</li>
+                    {% else %}
+                        <li class="muted">Пока нет зарегистрированных пользователей.</li>
+                    {% endfor %}
+                </ul>
+            </section>
+
+            <section class="card">
+                <h2>Обратная связь</h2>
+
+                <form id="feedback-form" method="post" action="{{ path('api_feedback') }}" novalidate>
+                    <input type="hidden" name="_token" value="{{ csrf_token('feedback') }}">
+
+                    <div class="field">
+                        <label for="fb_email">Email</label>
+                        <input id="fb_email" name="email" type="email" autocomplete="email">
+                        <div class="field-error" data-error-for="email"></div>
+                    </div>
+
+                    <div class="field">
+                        <label for="fb_message">Сообщение</label>
+                        <textarea id="fb_message" name="message" rows="6"></textarea>
+                        <div class="field-error" data-error-for="message"></div>
+                    </div>
+
+                    <button type="submit">Отправить</button>
+                    <div class="form-error" data-form-error-for="feedback"></div>
+                </form>
+
+                <h3 class="list-title">Сообщения (последние)</h3>
+                <ul id="feedback-list" class="list">
+                    {% for f in feedback %}
+                        <li>
+                            <strong>{{ f.user ? f.user.name : f.email }}</strong>
+                            <div class="message">{{ f.message }}</div>
+                        </li>
+                    {% else %}
+                        <li class="muted">Пока нет сообщений.</li>
+                    {% endfor %}
+                </ul>
+            </section>
+        </div>
+    </div>
+{% endblock %}
+
